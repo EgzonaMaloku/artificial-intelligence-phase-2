@@ -17,30 +17,6 @@ block(1,1). block(2,2). block(4,3).
 Dalja është një bashkësi `queen(i,j)`. Për shembullin e mësipërm:
 `queen(1,3). queen(2,1). queen(3,4). queen(4,2).`
 
-## Struktura
-
-```
-detyra-1-blocked-n-queens/
-  blocked_queens.py       modeli i problemit, heuristikat (kërkesa 2 dhe 3), A* (kërkesa 1)
-  main.py                 zgjidh një instancë, ose krahason heuristikat (--experiments)
-  results.md              rezultatet e eksperimenteve
-  instances/              instanca në formatin ASP (shembulli i detyrës, 8x8, 12x12, një pa zgjidhje)
-```
-
-## Si ekzekutohet
-
-Kërkohet Python 3.8 ose më i ri, pa paketa shtesë.
-
-```
-python main.py instances/example.lp
-python main.py instances/blocked_8x8.lp --heuristic all
-python main.py -n 8 --block 1,1 2,2 4,3 --heuristic admissible --all
-python main.py --experiments
-```
-
-Opsionet e `main.py`: `--heuristic remaining|critical_rows|lost_cells|admissible|all`,
-`--tie-breaker <heuristike>`, `--all` (të gjitha zgjidhjet), `--max-expansions N`.
-
 ## Kërkesa 1: A*
 
 **Hapësira e gjendjeve.** Një gjendje `s` është vendosja e mbretëreshave në rreshtat
@@ -178,3 +154,27 @@ h2 mund të përdoret edhe si rregull barazimi (`--heuristic admissible --tie-br
 Kjo nuk e prish admissibility-n, sepse `f` llogaritet vetëm nga `h_adm`, por në
 eksperimente ndryshimi është i papërfillshëm (p.sh. 56 kundrejt 61 nyjeve në
 random_12_10%).
+
+## Struktura
+
+```
+detyra-1-blocked-n-queens/
+  blocked_queens.py       modeli i problemit, heuristikat (kërkesa 2 dhe 3), A* (kërkesa 1)
+  main.py                 zgjidh një instancë, ose krahason heuristikat (--experiments)
+  results.md              rezultatet e eksperimenteve
+  instances/              instanca në formatin ASP (shembulli i detyrës, 8x8, 12x12, një pa zgjidhje)
+```
+
+## Si ekzekutohet
+
+Kërkohet Python 3.8 ose më i ri, pa paketa shtesë.
+
+```
+python main.py instances/example.lp
+python main.py instances/blocked_8x8.lp --heuristic all
+python main.py -n 8 --block 1,1 2,2 4,3 --heuristic admissible --all
+python main.py --experiments
+```
+
+Opsionet e `main.py`: `--heuristic remaining|critical_rows|lost_cells|admissible|all`,
+`--tie-breaker <heuristike>`, `--all` (të gjitha zgjidhjet), `--max-expansions N`.
