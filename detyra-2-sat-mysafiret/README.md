@@ -8,24 +8,6 @@
 - çiftet nga lista "bashkë" të ulen në të njëjtën tavolinë;
 - në çdo tavolinë dallimi mes numrit të meshkujve dhe femrave të jetë së shumti ±3.
 
-## File-at
-
-```
-guests_sat.py   ndërtimi i formulës CNF, zgjidhja me CaDiCaL, kontrolli i zgjidhjes
-guests.json     instanca: mysafirët me gjini, lista e konflikteve, lista "bashkë"
-```
-
-```
-pip install python-sat
-python guests_sat.py
-python guests_sat.py --dimacs guests.cnf
-python guests_sat.py --generate --seed 3 --conflicts 200 --together 50
-```
-
-`--dimacs` e ruan formulën në formatin standard DIMACS, që mund ta lexojë çdo SAT solver.
-`--generate` krijon një instancë të re: fillimisht ndërton fshehurazi një ulje të vlefshme,
-pastaj zgjedh konfliktet mes personave në tavolina të ndryshme dhe çiftet "bashkë" mes
-personave në të njëjtën tavolinë. Kështu instanca ka gjithmonë zgjidhje.
 
 ## Formula SAT
 
@@ -144,5 +126,24 @@ plotësohen:
 Tavolina  1 (6M/4F): M1 M2 M3 M6 M7 M29 M65 M77 M83 M92
 Tavolina  2 (5M/5F): M4 M5 M8 M10 M11 M22 M53 M81 M93 M97
 ...
+
+## File-at
+
+```
+guests_sat.py   ndërtimi i formulës CNF, zgjidhja me CaDiCaL, kontrolli i zgjidhjes
+guests.json     instanca: mysafirët me gjini, lista e konflikteve, lista "bashkë"
+```
+
+```
+pip install python-sat
+python guests_sat.py
+python guests_sat.py --dimacs guests.cnf
+python guests_sat.py --generate --seed 3 --conflicts 200 --together 50
+```
+
+`--dimacs` e ruan formulën në formatin standard DIMACS, që mund ta lexojë çdo SAT solver.
+`--generate` krijon një instancë të re: fillimisht ndërton fshehurazi një ulje të vlefshme,
+pastaj zgjedh konfliktet mes personave në tavolina të ndryshme dhe çiftet "bashkë" mes
+personave në të njëjtën tavolinë. Kështu instanca ka gjithmonë zgjidhje.
 Tavolina 10 (4M/6F): M13 M32 M33 M39 M41 M42 M62 M63 M78 M95
 ```
